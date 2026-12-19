@@ -9,6 +9,11 @@
 .tv .questionbox .tv-question-media>.answer-media{flex:0 1 42%!important;height:42%!important}
 .tv .questionbox .tv-question-media>.answer-media img,.tv .questionbox .tv-question-media>.answer-media video{height:100%!important}
 @media(max-width:900px){.tv .questionbox .tv-question-layout{display:grid!important;grid-template-columns:1fr!important;height:auto!important;min-height:0!important}.tv .questionbox .tv-question-copy,.tv .questionbox .tv-question-media{grid-column:1!important}.tv .questionbox .tv-question-media{min-height:48vh!important}.tv .questionbox .tv-question-media>.media-grid img,.tv .questionbox .tv-question-media>.media-grid video{height:48vh!important}}
+/* Larger centered typography for text-only TV questions */
+.tv .questionbox.text-only .tv-question-copy{width:100%!important;max-width:1600px!important;padding:clamp(20px,3vw,48px)!important;gap:clamp(12px,1.6vh,24px)!important}
+.tv .questionbox.text-only .tv-question-copy .eyebrow{font-size:clamp(16px,1.7vw,25px)!important;letter-spacing:.08em!important}
+.tv .questionbox.text-only .tv-question-copy .qtext{width:100%!important;max-width:1500px!important;font-size:clamp(42px,5.4vw,88px)!important;line-height:1.12!important;font-weight:950!important}
+.tv .questionbox.text-only .tv-question-copy .answer{width:100%!important;max-width:1500px!important;font-size:clamp(32px,4.2vw,68px)!important;line-height:1.14!important;margin-top:clamp(8px,1.2vh,18px)!important;font-weight:950!important}
 </style></head><body><main id="app"></main><script type="module">
 import{createClient}from'https://esm.sh/@supabase/supabase-js@2';
 const db=createClient('https://fionezjrvbwcjtvdacco.supabase.co','sb_publishable_MOWqQlQBNGXRTvrNRg7ZHA_r9qPZvW9'),app=document.getElementById('app'),p=new URLSearchParams(location.search),code=(p.get('room')||p.get('tv')||p.get('host')||'').toUpperCase(),isTV=p.has('tv'),isHost=p.has('host')&&p.has('token'),isPlayer=p.has('room'),token=p.get('token')||'';
